@@ -21,11 +21,11 @@ import (
 	"github.com/odigos-io/runtime-detector/internal/proc"
 )
 
-//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64 -cc clang -cflags $CFLAGS bpf ./ebpf/detector.bpf.c
-//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64 -cc clang -cflags $CFLAGS bpf_no_btf ./ebpf/detector.bpf.c -- -DNO_BTF -DBPF_NO_PRESERVE_ACCESS_INDEX
+//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64,s390x -cc clang -cflags $CFLAGS bpf ./ebpf/detector.bpf.c
+//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64,s390x -cc clang -cflags $CFLAGS bpf_no_btf ./ebpf/detector.bpf.c -- -DNO_BTF -DBPF_NO_PRESERVE_ACCESS_INDEX
 
-//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64 -cc clang -cflags $CFLAGS bpf_small ./ebpf/detector.bpf.c -- -DSMALL_PROGRAM
-//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64 -cc clang -cflags $CFLAGS bpf_small_no_btf ./ebpf/detector.bpf.c -- -DNO_BTF -DBPF_NO_PRESERVE_ACCESS_INDEX -DSMALL_PROGRAM
+//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64,s390x -cc clang -cflags $CFLAGS bpf_small ./ebpf/detector.bpf.c -- -DSMALL_PROGRAM
+//go:generate go run github.com/cilium/ebpf/cmd/bpf2go -target amd64,arm64,s390x -cc clang -cflags $CFLAGS bpf_small_no_btf ./ebpf/detector.bpf.c -- -DNO_BTF -DBPF_NO_PRESERVE_ACCESS_INDEX -DSMALL_PROGRAM
 
 type Probe struct {
 	logger *slog.Logger
